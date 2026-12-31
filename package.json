@@ -1,0 +1,52 @@
+{
+	"name": "orator-session-store",
+	"version": "1.0.0",
+	"description": "A session store for orator-authentication: sessions are read from memory and kept in PostgreSQL behind the request, so a restart or a deploy signs nobody out.",
+	"main": "source/Orator-Session-Store.js",
+	"files": [
+		"source"
+	],
+	"scripts": {
+		"test": "npx mocha -u tdd -R spec --exit ./test/*_tests.js",
+		"coverage": "npx nyc --reporter=text mocha -u tdd -R spec --exit ./test/*_tests.js"
+	},
+	"mocha": {
+		"diff": true,
+		"extension": [
+			"js"
+		],
+		"package": "./package.json",
+		"reporter": "spec",
+		"slow": "400",
+		"timeout": "15000",
+		"ui": "tdd"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fable-retold/orator-session-store.git"
+	},
+	"keywords": [
+		"orator",
+		"session",
+		"authentication",
+		"postgresql",
+		"retold"
+	],
+	"author": "steven velozo <steven@velozo.com>",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/fable-retold/orator-session-store/issues"
+	},
+	"homepage": "https://github.com/fable-retold/orator-session-store#readme",
+	"dependencies": {
+		"fable-serviceproviderbase": "^3.0.19"
+	},
+	"devDependencies": {
+		"fable": "^3.1.84",
+		"mocha": "^10.2.0",
+		"orator": "^6.1.2",
+		"orator-authentication": "^1.5.0",
+		"orator-serviceserver-restify": "^2.0.13",
+		"pg": "^8.16.0"
+	}
+}
